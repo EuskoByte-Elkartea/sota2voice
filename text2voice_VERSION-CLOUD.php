@@ -1,7 +1,11 @@
+// ESTE CODIGO RECOGE POR ARGUMENTO EL TEXTO (QUIZA TERMINE SIENDO NECESARIO POR POST ¿?) Y LO ENVIA AL SERVICIO DE CONVERSION
+// DE TEXTO A VOZ DE GOOGLE CLOUD TEXT-TO-SPEECH. UTILIZA LA SINTESIS CHIRP3.
+// DEVUELVE UN WAV CODIFICADO EN BASE64 QUE SE DECODIFICA A ARCHIVO DE SALIDA
+
 <?php
 $apiKey  = 'Una clave de Cloud Text to Voice to guapa ahi';
 $entrada = $argv[1] ?? die("Uso: php sota2voice.php \"Texto\"\n");
-$texto   = rtrim($entrada, '.') . ".";
+$texto   = $entrada;
 
 $url = "https://texttospeech.googleapis.com/v1/text:synthesize?key={$apiKey}";
 
