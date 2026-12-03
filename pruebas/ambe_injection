@@ -28,4 +28,4 @@ cd "$RUTA_ACTUAL"
 "$RUTA_MD380EMU" encode "$RUTA_RAW" "$RUTA_AMB"
 
 # ENVIO DEL AUDIO EN AMBE A BM
-#"$RUTA_DIGESTPLAY" --server-address "$SERVER_ADDR" --client-number "$CLIENT_NUM" --client-password "$CLIENT_PASS" --source-id "$SOURCE_ID" --group-id "$GROUP_ID" < "$RUTA_AMB"
+"$RUTA_DIGESTPLAY" --server-address "$SERVER_ADDR" --client-number "$CLIENT_NUM" --client-password "$CLIENT_PASS" --source-id "$SOURCE_ID" --group-id "$GROUP_ID" < "$RUTA_AMB"
