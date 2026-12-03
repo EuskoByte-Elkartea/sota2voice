@@ -62,7 +62,11 @@ $frecuencia .= ".";
 $mensaje = "Sota en " . $frecuencia . " Activa " . $icao . "desde " . $cumbre;
 $timestamp = time();
 $fecha = date('Y-m-d H:i:s', $timestamp) . "EA";
-file_put_contents($file, $mensaje . "\r\n", FILE_APPEND | LOCK_EX);
+file_put_contents($file, $fecha. " - " . $mensaje . "\r\n", FILE_APPEND | LOCK_EX);
 
 //EJECUCION DEL CONVERSOR DE TEXTO A VOZ
 exec("php " . __DIR__ . "/text2voice.php " . escapeshellarg($mensaje));
+
+//EJECUCION DEL INYECTOR WAV->RAW->AMBE->BM
+exec("bash " . escapeshellarg(__DIR__ . "/ambe_injection") . " " . escapeshellarg($mensaje) . " 2>&1", $out, $code);
+
