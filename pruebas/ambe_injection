@@ -7,7 +7,7 @@ RUTA_SOX="${RUTA_SOX:-/usr/bin/sox}"
 RUTA_MD380EMU="${RUTA_MD380EMU:-/usr/local/bin/md380emu}"
 RUTA_DIGESTPLAY="${RUTA_DIGESTPLAY:-/usr/bin/digestplay}"
 
-# RUTAS PARA LOS ARCHIVOS DE AUDIO,
+# RUTAS PARA LOS ARCHIVOS DE AUDIO
 RUTA_WAV="${RUTA_WAV:-$RUTA_ACTUAL/salida.wav}"
 RUTA_RAW="${RUTA_RAW:-$RUTA_ACTUAL/mensaje_sota.raw}"
 RUTA_AMB="${RUTA_AMB:-$RUTA_ACTUAL/mensaje_sota.amb}"
