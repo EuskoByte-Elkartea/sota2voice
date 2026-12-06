@@ -1,31 +1,25 @@
 #!/bin/bash
 set -euo pipefail
 
-# RUTAS A LOS EJECUTABLES, QUE DEPENDIENDO EL SISTEMA PUEDEN ESTAR DIFERENTES SITIOS
 RUTA_ACTUAL="${RUTA_ACTUAL:-/var/www/html}"
 RUTA_SOX="${RUTA_SOX:-/usr/bin/sox}"
-RUTA_MD380EMU="${RUTA_MD380EMU:-/usr/local/bin/md380emu}"
-RUTA_DIGESTPLAY="${RUTA_DIGESTPLAY:-/usr/bin/digestplay}"
+RUTA_MD380EMU="${RUTA_MD380EMU:-/opt/sota2voice/bin/md380emu}"
+RUTA_DIGESTPLAY="${RUTA_DIGESTPLAY:-/opt/sota2voice/bin/digestplay}"
 
-# RUTAS PARA LOS ARCHIVOS DE AUDIO
 RUTA_WAV="${RUTA_WAV:-$RUTA_ACTUAL/salida.wav}"
+RUTA_WAV_CQ="${RUTA_WAV_CQ:-$RUTA_ACTUAL/cq.wav}"
 RUTA_RAW="${RUTA_RAW:-$RUTA_ACTUAL/mensaje_sota.raw}"
 RUTA_AMB="${RUTA_AMB:-$RUTA_ACTUAL/mensaje_sota.amb}"
 
-# VALORES PARA LA CONEXION A BM
-SERVER_ADDR="${SERVER_ADDR:?????????????}"
-CLIENT_NUM="${CLIENT_NUM:-?????????????}"
-CLIENT_PASS="${CLIENT_PASS:-?????????????}"
-SOURCE_ID="${SOURCE_ID:-?????????????}"
-GROUP_ID="${GROUP_ID:-?????????????}"
+SERVER_ADDR="${SERVER_ADDR:-????????}"
+CLIENT_NUM="${CLIENT_NUM:-????????}"
+CLIENT_PASS="${CLIENT_PASS:-????????}"
+SOURCE_ID="${SOURCE_ID:-????????}"
+GROUP_ID="${GROUP_ID:-????????}"
 
 cd "$RUTA_ACTUAL"
 
-# CONVERSION DEL WAV A RAW 16 BITS, 1 CANAL Y 8BITS. SE AJUSTA EQUALIZACION
-"$RUTA_SOX" --volume 0.55 "$RUTA_WAV" --bits 16 --encoding signed-integer -c1 -r 8000 -L "$RUTA_RAW" bass -32 treble +16
+"$RUTA_SOX" "$RUTA_WAV_CQ" "$RUTA_WAV" -t raw --bits 16 --encoding signed-integer -c 1 -r 8000 -L "$RUTA_RAW" vol 0.55 bass -32 treble +16
 
-# CONVERSION DE RAW A AMBE
 "$RUTA_MD380EMU" encode "$RUTA_RAW" "$RUTA_AMB"
-
-# ENVIO DEL AUDIO EN AMBE A BM
 "$RUTA_DIGESTPLAY" --server-address "$SERVER_ADDR" --client-number "$CLIENT_NUM" --client-password "$CLIENT_PASS" --source-id "$SOURCE_ID" --group-id "$GROUP_ID" < "$RUTA_AMB"
